@@ -132,9 +132,12 @@ test('6. PBIS Max Points Constraint (>25 pts rejected in DB DDL & Frontend Cap)'
     assert.match(schemaSql, /CHECK\s*\(\s*points\s*>\s*0\s+AND\s+points\s*<=\s*25\s*\)/i);
     assert.match(schemaSql, /monthly_cap\s+INT\s+DEFAULT\s+50/i);
 
-    const pbisHtml = fs.readFileSync(path.join(__dirname, '..', 'participation-points.html'), 'utf8');
-    assert.match(pbisHtml, /const categoryCap = PBIS_CATEGORY_CAPS\[reason\] \|\| 25;/);
-    assert.match(pbisHtml, /if\s*\(\s*amount\s*>\s*categoryCap\s*\)/);
+    const pbisSource = [
+        fs.readFileSync(path.join(__dirname, '..', 'participation-points.html'), 'utf8'),
+        fs.readFileSync(path.join(__dirname, '..', 'js', 'participation-points.js'), 'utf8')
+    ].join('\n');
+    assert.match(pbisSource, /const categoryCap = PBIS_CATEGORY_CAPS\[reason\] \|\| 25;/);
+    assert.match(pbisSource, /if\s*\(\s*amount\s*>\s*categoryCap\s*\)/);
 });
 
 test('7. Role-Restricted Routing & Navigation across all 5 roles (auth.js)', () => {

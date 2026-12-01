@@ -613,6 +613,22 @@
       "status": "Active"
     },
     {
+      "id": "stu_1794956948370",
+      "studentNumber": "STU-2026-728",
+      "name": "Joshua Test",
+      "firstName": "Joshua",
+      "lastName": "Test",
+      "classId": "cls_1A",
+      "schoolId": "sch_001",
+      "form": "Form 1",
+      "incidentCount": 1,
+      "triageLevel": 0,
+      "attendance": 78,
+      "gpa": null,
+      "courseFailures": null,
+      "status": "Active"
+    },
+    {
       "id": "stu_109",
       "studentNumber": "POS-2021-013",
       "name": "Josiah Pierre",
@@ -704,6 +720,22 @@
       "incidentCount": 0,
       "triageLevel": 0,
       "attendance": 78,
+      "gpa": null,
+      "courseFailures": null,
+      "status": "Active"
+    },
+    {
+      "id": "stu_1796130517136",
+      "studentNumber": "STU-2026-749",
+      "name": "Last Test Again",
+      "firstName": "Last",
+      "lastName": "Test Again",
+      "classId": "cls_1A",
+      "schoolId": "sch_001",
+      "form": "Form 1",
+      "incidentCount": 2,
+      "triageLevel": 1,
+      "attendance": 95,
       "gpa": null,
       "courseFailures": null,
       "status": "Active"
@@ -982,10 +1014,10 @@
     },
     {
       "id": "stu_007",
-      "studentNumber": null,
+      "studentNumber": "stu_007",
       "name": "Tyler Persad",
-      "firstName": null,
-      "lastName": null,
+      "firstName": "Tyler",
+      "lastName": "Persad",
       "classId": "cls_3D",
       "schoolId": "sch_001",
       "form": "Form 3",
@@ -1305,6 +1337,90 @@
   ],
   "incidents": [
     {
+      "id": "inc_1796140952889",
+      "incidentId": "INC-3577",
+      "studentId": "stu_1796130517136",
+      "studentName": "Last Test Again",
+      "classId": "cls_1A",
+      "form": "Form 1",
+      "schoolId": "sch_001",
+      "school": "Port of Spain North Secondary",
+      "district": "St. George East District",
+      "matrix": "Level 2 Matrix",
+      "level": 2,
+      "action": "Verbal Warning Issued",
+      "description": "noooooo",
+      "status": "Open",
+      "loggedById": "usr_teacher_01",
+      "loggedBy": "Ms. Sarah Ali",
+      "date": "2026-12-01",
+      "createdAt": "2026-12-01T16:02:32.889+00:00",
+      "resolvedAt": null
+    },
+    {
+      "id": "inc_1796131319820",
+      "incidentId": "#INC-2026-623",
+      "studentId": "stu_1796130517136",
+      "studentName": "Last Test Again",
+      "classId": "Form1",
+      "form": "Form 1",
+      "schoolId": "sch_001",
+      "school": "Port of Spain North Secondary",
+      "district": "St. George East District",
+      "matrix": "Level 1 Matrix",
+      "level": 1,
+      "action": "Teacher Warning & Conference",
+      "description": "He was being loud and phyical in the rooom",
+      "status": "Open",
+      "loggedById": "usr_ministry_01",
+      "loggedBy": "Dr. Shirley Ramjattan",
+      "date": "1 Dec 2026",
+      "createdAt": "2026-12-01T13:21:59.82+00:00",
+      "resolvedAt": null
+    },
+    {
+      "id": "inc_1794957293350",
+      "incidentId": "INC-1903",
+      "studentId": null,
+      "studentName": "Joshua Test",
+      "classId": "cls_1A",
+      "form": "Form 1",
+      "schoolId": "sch_001",
+      "school": "Port of Spain North Secondary",
+      "district": "St. George East District",
+      "matrix": "Level 2 Matrix",
+      "level": 2,
+      "action": "Parent Contact Logged",
+      "description": "He was gien a parental notice",
+      "status": "Open",
+      "loggedById": "usr_teacher_01",
+      "loggedBy": "Ms. Sarah Ali",
+      "date": "2026-11-17",
+      "createdAt": "2026-11-17T23:15:00.718375+00:00",
+      "resolvedAt": null
+    },
+    {
+      "id": "inc_1794957293353",
+      "incidentId": "INC-1903",
+      "studentId": "stu_1794956948370",
+      "studentName": "Joshua Test",
+      "classId": "cls_1A",
+      "form": "Form 1",
+      "schoolId": "sch_001",
+      "school": "Port of Spain North Secondary",
+      "district": "St. George East District",
+      "matrix": "Level 2 Matrix",
+      "level": 2,
+      "action": "Parent Contact Logged",
+      "description": "He was gien a parental notice",
+      "status": "Open",
+      "loggedById": "usr_teacher_01",
+      "loggedBy": "Ms. Sarah Ali",
+      "date": "17 Nov 2026",
+      "createdAt": "2026-11-17T23:15:00.484902+00:00",
+      "resolvedAt": null
+    },
+    {
       "id": "inc_1794940556319",
       "incidentId": "#INC-2026-562",
       "studentId": "stu_1794342607079",
@@ -1322,7 +1438,8 @@
       "loggedById": "usr_ministry_01",
       "loggedBy": "Staff Member",
       "date": "17 Nov 2026",
-      "createdAt": "2026-11-17T18:36:02.621938+00:00"
+      "createdAt": "2026-11-17T18:36:02.621938+00:00",
+      "resolvedAt": null
     },
     {
       "id": "inc_1794793042769",
@@ -1342,7 +1459,8 @@
       "loggedById": "usr_teacher_01",
       "loggedBy": "Ms. Sarah Ali",
       "date": "2026-11-16",
-      "createdAt": "2026-11-16T01:37:26.189501+00:00"
+      "createdAt": "2026-11-16T01:37:26.189501+00:00",
+      "resolvedAt": null
     },
     {
       "id": "inc_1794793042772",
@@ -1362,7 +1480,8 @@
       "loggedById": "usr_teacher_01",
       "loggedBy": "Ms. Sarah Ali",
       "date": "15 Nov 2026",
-      "createdAt": "2026-11-16T01:37:25.987558+00:00"
+      "createdAt": "2026-11-16T01:37:25.987558+00:00",
+      "resolvedAt": null
     },
     {
       "id": "inc_1794793031596",
@@ -1382,7 +1501,8 @@
       "loggedById": "usr_teacher_01",
       "loggedBy": "Ms. Sarah Ali",
       "date": "2026-11-16",
-      "createdAt": "2026-11-16T01:37:15.155672+00:00"
+      "createdAt": "2026-11-16T01:37:15.155672+00:00",
+      "resolvedAt": null
     },
     {
       "id": "inc_1794793031599",
@@ -1402,7 +1522,8 @@
       "loggedById": "usr_teacher_01",
       "loggedBy": "Ms. Sarah Ali",
       "date": "15 Nov 2026",
-      "createdAt": "2026-11-16T01:37:14.923452+00:00"
+      "createdAt": "2026-11-16T01:37:14.923452+00:00",
+      "resolvedAt": null
     },
     {
       "id": "inc_1794792077141",
@@ -1422,7 +1543,8 @@
       "loggedById": "usr_teacher_01",
       "loggedBy": "Ms. Sarah Ali",
       "date": "2026-11-16",
-      "createdAt": "2026-11-16T01:21:20.825134+00:00"
+      "createdAt": "2026-11-16T01:21:20.825134+00:00",
+      "resolvedAt": null
     },
     {
       "id": "inc_1794792077144",
@@ -1442,7 +1564,8 @@
       "loggedById": "usr_teacher_01",
       "loggedBy": "Ms. Sarah Ali",
       "date": "15 Nov 2026",
-      "createdAt": "2026-11-16T01:21:20.546603+00:00"
+      "createdAt": "2026-11-16T01:21:20.546603+00:00",
+      "resolvedAt": null
     },
     {
       "id": "inc_1794791662536",
@@ -1462,7 +1585,8 @@
       "loggedById": "usr_teacher_01",
       "loggedBy": "Ms. Sarah Ali",
       "date": "2026-11-16",
-      "createdAt": "2026-11-16T01:14:25.902547+00:00"
+      "createdAt": "2026-11-16T01:14:25.902547+00:00",
+      "resolvedAt": null
     },
     {
       "id": "inc_1794791662539",
@@ -1482,7 +1606,8 @@
       "loggedById": "usr_teacher_01",
       "loggedBy": "Ms. Sarah Ali",
       "date": "15 Nov 2026",
-      "createdAt": "2026-11-16T01:14:25.719095+00:00"
+      "createdAt": "2026-11-16T01:14:25.719095+00:00",
+      "resolvedAt": null
     },
     {
       "id": "inc_1794791447767",
@@ -1502,7 +1627,8 @@
       "loggedById": "usr_teacher_01",
       "loggedBy": "Ms. Sarah Ali",
       "date": "2026-11-16",
-      "createdAt": "2026-11-16T01:10:51.366856+00:00"
+      "createdAt": "2026-11-16T01:10:51.366856+00:00",
+      "resolvedAt": null
     },
     {
       "id": "inc_1794791447771",
@@ -1522,47 +1648,8 @@
       "loggedById": "usr_teacher_01",
       "loggedBy": "Ms. Sarah Ali",
       "date": "15 Nov 2026",
-      "createdAt": "2026-11-16T01:10:51.120858+00:00"
-    },
-    {
-      "id": "inc_test_02",
-      "incidentId": "INC-2026-9902",
-      "studentId": "stu_test_01",
-      "studentName": "Test Student",
-      "classId": "cls_3A",
-      "form": "Form 3",
-      "schoolId": "sch_001",
-      "school": "Port of Spain North Secondary",
-      "district": "St. George East District",
-      "matrix": "Level 3 Matrix",
-      "level": 3,
-      "action": "Dean Formal Review & Behavioral Intervention Plan",
-      "description": "Defiance of staff instruction and walking off school compound without pass.",
-      "status": "Open",
-      "loggedById": "usr_teacher_02",
-      "loggedBy": "Mrs. Sarah Al-Mansoor",
-      "date": "Oct 20, 2026",
-      "createdAt": "2026-11-10T20:25:17.384436+00:00"
-    },
-    {
-      "id": "inc_test_03",
-      "incidentId": "INC-2026-9903",
-      "studentId": "stu_test_01",
-      "studentName": "Test Student",
-      "classId": "cls_3A",
-      "form": "Form 3",
-      "schoolId": "sch_001",
-      "school": "Port of Spain North Secondary",
-      "district": "St. George East District",
-      "matrix": "Level 2 Matrix",
-      "level": 2,
-      "action": "Guidance Counseling Referral & Attendance Review",
-      "description": "Chronic unexcused absenteeism and class cutting.",
-      "status": "Open",
-      "loggedById": "usr_teacher_01",
-      "loggedBy": "Mr. David Baksh",
-      "date": "Oct 14, 2026",
-      "createdAt": "2026-11-10T20:25:17.384436+00:00"
+      "createdAt": "2026-11-16T01:10:51.120858+00:00",
+      "resolvedAt": null
     },
     {
       "id": "inc_test_01",
@@ -1582,7 +1669,50 @@
       "loggedById": "usr_teacher_01",
       "loggedBy": "Mr. David Baksh",
       "date": "Oct 28, 2026",
-      "createdAt": "2026-11-10T20:25:17.384436+00:00"
+      "createdAt": "2026-11-10T20:25:17.384436+00:00",
+      "resolvedAt": null
+    },
+    {
+      "id": "inc_test_02",
+      "incidentId": "INC-2026-9902",
+      "studentId": "stu_test_01",
+      "studentName": "Test Student",
+      "classId": "cls_3A",
+      "form": "Form 3",
+      "schoolId": "sch_001",
+      "school": "Port of Spain North Secondary",
+      "district": "St. George East District",
+      "matrix": "Level 3 Matrix",
+      "level": 3,
+      "action": "Dean Formal Review & Behavioral Intervention Plan",
+      "description": "Defiance of staff instruction and walking off school compound without pass.",
+      "status": "Open",
+      "loggedById": "usr_teacher_02",
+      "loggedBy": "Mrs. Sarah Al-Mansoor",
+      "date": "Oct 20, 2026",
+      "createdAt": "2026-11-10T20:25:17.384436+00:00",
+      "resolvedAt": null
+    },
+    {
+      "id": "inc_test_03",
+      "incidentId": "INC-2026-9903",
+      "studentId": "stu_test_01",
+      "studentName": "Test Student",
+      "classId": "cls_3A",
+      "form": "Form 3",
+      "schoolId": "sch_001",
+      "school": "Port of Spain North Secondary",
+      "district": "St. George East District",
+      "matrix": "Level 2 Matrix",
+      "level": 2,
+      "action": "Guidance Counseling Referral & Attendance Review",
+      "description": "Chronic unexcused absenteeism and class cutting.",
+      "status": "Open",
+      "loggedById": "usr_teacher_01",
+      "loggedBy": "Mr. David Baksh",
+      "date": "Oct 14, 2026",
+      "createdAt": "2026-11-10T20:25:17.384436+00:00",
+      "resolvedAt": null
     },
     {
       "id": "inc_1793912285848",
@@ -1602,7 +1732,8 @@
       "loggedById": "usr_ministry_01",
       "loggedBy": "Dr. Shirley Ramjattan",
       "date": "5 Nov 2026",
-      "createdAt": "2026-11-05T20:58:08.234202+00:00"
+      "createdAt": "2026-11-05T20:58:08.234202+00:00",
+      "resolvedAt": null
     },
     {
       "id": "inc_1793906503154",
@@ -1622,47 +1753,8 @@
       "loggedById": "usr_ministry_01",
       "loggedBy": "Dr. Shirley Ramjattan",
       "date": "5 Nov 2026",
-      "createdAt": "2026-11-05T19:21:45.234607+00:00"
-    },
-    {
-      "id": "inc_057",
-      "incidentId": "#INC-2026-057",
-      "studentId": "stu_009",
-      "studentName": "Darian Joseph",
-      "classId": "cls_4B",
-      "form": "Form 4",
-      "schoolId": "sch_001",
-      "school": "Port of Spain North Secondary",
-      "district": "St. George East District",
-      "matrix": "Level 3 Matrix",
-      "level": 1,
-      "action": "Ministry Escalated Review",
-      "description": "Student threatened a teacher. Immediate escalation to Ministry required.",
-      "status": "Escalated",
-      "loggedById": "usr_teacher_01",
-      "loggedBy": "Ms. Sarah Ali",
-      "date": "Oct 15, 2026",
-      "createdAt": "2026-11-03T10:48:02.73107+00:00"
-    },
-    {
-      "id": "inc_053",
-      "incidentId": "#INC-2026-053",
-      "studentId": "stu_005",
-      "studentName": "Aiden Mohammed",
-      "classId": "cls_3A",
-      "form": "Form 3",
-      "schoolId": "sch_001",
-      "school": "Port of Spain North Secondary",
-      "district": "St. George East District",
-      "matrix": "Level 1 Matrix",
-      "level": 1,
-      "action": "Guidance Counseling Referral",
-      "description": "Student showing signs of withdrawal and disengagement in class.",
-      "status": "Resolved",
-      "loggedById": "usr_teacher_05",
-      "loggedBy": "Ms. Paula Ramkhelawan",
-      "date": "Oct 12, 2026",
-      "createdAt": "2026-11-03T10:48:02.73107+00:00"
+      "createdAt": "2026-11-05T19:21:45.234607+00:00",
+      "resolvedAt": null
     },
     {
       "id": "inc_1793676359942",
@@ -1682,27 +1774,8 @@
       "loggedById": "usr_teacher_01",
       "loggedBy": "Ms. Sarah Ali",
       "date": "2 Nov 2026",
-      "createdAt": "2026-11-03T10:48:02.73107+00:00"
-    },
-    {
-      "id": "inc_044",
-      "incidentId": "#INC-2026-044",
-      "studentId": "stu_015",
-      "studentName": "Joel Hernandez",
-      "classId": "cls_sf5A",
-      "form": "Form 5",
-      "schoolId": "sch_002",
-      "school": "San Fernando East Technical",
-      "district": "Victoria Educational District",
-      "matrix": "Level 1 Matrix",
-      "level": 1,
-      "action": "Peer Mediation Protocol",
-      "description": "Argument between two students over assignment submission.",
-      "status": "Resolved",
-      "loggedById": "usr_teacher_07",
-      "loggedBy": "Ms. Yvonne Francis",
-      "date": "Oct 08, 2026",
-      "createdAt": "2026-11-03T10:48:02.73107+00:00"
+      "createdAt": "2026-11-03T10:48:02.73107+00:00",
+      "resolvedAt": null
     },
     {
       "id": "inc_040",
@@ -1722,27 +1795,8 @@
       "loggedById": "usr_teacher_05",
       "loggedBy": "Ms. Paula Ramkhelawan",
       "date": "Oct 05, 2026",
-      "createdAt": "2026-11-03T10:48:02.73107+00:00"
-    },
-    {
-      "id": "inc_048",
-      "incidentId": "#INC-2026-048",
-      "studentId": "stu_017",
-      "studentName": "Devon Castillo",
-      "classId": "cls_p5A",
-      "form": "Standard 5",
-      "schoolId": "sch_003",
-      "school": "Arima Anglican Primary",
-      "district": "St. George East District",
-      "matrix": "Level 2 Matrix",
-      "level": 1,
-      "action": "Parent Conference Logged",
-      "description": "Persistent truancy and late arrival. Parent meeting scheduled.",
-      "status": "Open",
-      "loggedById": "usr_teacher_08",
-      "loggedBy": "Ms. June Rampersad",
-      "date": "Oct 10, 2026",
-      "createdAt": "2026-11-03T10:48:02.73107+00:00"
+      "createdAt": "2026-11-03T10:48:02.73107+00:00",
+      "resolvedAt": null
     },
     {
       "id": "inc_1793676332622",
@@ -1762,7 +1816,8 @@
       "loggedById": "usr_teacher_01",
       "loggedBy": "Ms. Sarah Ali",
       "date": "2 Nov 2026",
-      "createdAt": "2026-11-03T10:48:02.73107+00:00"
+      "createdAt": "2026-11-03T10:48:02.73107+00:00",
+      "resolvedAt": null
     },
     {
       "id": "inc_1793676051317",
@@ -1782,7 +1837,8 @@
       "loggedById": "usr_teacher_01",
       "loggedBy": "Ms. Sarah Ali",
       "date": "2 Nov 2026",
-      "createdAt": "2026-11-03T10:48:02.73107+00:00"
+      "createdAt": "2026-11-03T10:48:02.73107+00:00",
+      "resolvedAt": null
     },
     {
       "id": "inc_1793253713711",
@@ -1802,7 +1858,8 @@
       "loggedById": "usr_teacher_01",
       "loggedBy": "Ms. Sarah Ali",
       "date": "29 Oct 2026",
-      "createdAt": "2026-11-03T10:48:02.73107+00:00"
+      "createdAt": "2026-11-03T10:48:02.73107+00:00",
+      "resolvedAt": null
     },
     {
       "id": "inc_1793252940770",
@@ -1822,7 +1879,8 @@
       "loggedById": "usr_teacher_01",
       "loggedBy": "Ms. Sarah Ali",
       "date": "29 Oct 2026",
-      "createdAt": "2026-11-03T10:48:02.73107+00:00"
+      "createdAt": "2026-11-03T10:48:02.73107+00:00",
+      "resolvedAt": null
     },
     {
       "id": "inc_1793252883715",
@@ -1842,7 +1900,8 @@
       "loggedById": "usr_teacher_01",
       "loggedBy": "Ms. Sarah Ali",
       "date": "29 Oct 2026",
-      "createdAt": "2026-11-03T10:48:02.73107+00:00"
+      "createdAt": "2026-11-03T10:48:02.73107+00:00",
+      "resolvedAt": null
     },
     {
       "id": "inc_1793252515314",
@@ -1862,7 +1921,8 @@
       "loggedById": "usr_teacher_01",
       "loggedBy": "Ms. Sarah Ali",
       "date": "29 Oct 2026",
-      "createdAt": "2026-11-03T10:48:02.73107+00:00"
+      "createdAt": "2026-11-03T10:48:02.73107+00:00",
+      "resolvedAt": null
     },
     {
       "id": "inc_089",
@@ -1882,7 +1942,8 @@
       "loggedById": "usr_teacher_05",
       "loggedBy": "Ms. Paula Ramkhelawan",
       "date": "Oct 27, 2026",
-      "createdAt": "2026-11-03T10:48:02.73107+00:00"
+      "createdAt": "2026-11-03T10:48:02.73107+00:00",
+      "resolvedAt": null
     },
     {
       "id": "inc_088",
@@ -1902,7 +1963,8 @@
       "loggedById": "usr_teacher_01",
       "loggedBy": "Ms. Sarah Ali",
       "date": "Oct 26, 2026",
-      "createdAt": "2026-11-03T10:48:02.73107+00:00"
+      "createdAt": "2026-11-03T10:48:02.73107+00:00",
+      "resolvedAt": null
     },
     {
       "id": "inc_085",
@@ -1922,7 +1984,8 @@
       "loggedById": "usr_teacher_05",
       "loggedBy": "Ms. Paula Ramkhelawan",
       "date": "Oct 25, 2026",
-      "createdAt": "2026-11-03T10:48:02.73107+00:00"
+      "createdAt": "2026-11-03T10:48:02.73107+00:00",
+      "resolvedAt": null
     },
     {
       "id": "inc_081",
@@ -1942,7 +2005,8 @@
       "loggedById": "usr_teacher_05",
       "loggedBy": "Ms. Paula Ramkhelawan",
       "date": "Oct 24, 2026",
-      "createdAt": "2026-11-03T10:48:02.73107+00:00"
+      "createdAt": "2026-11-03T10:48:02.73107+00:00",
+      "resolvedAt": null
     },
     {
       "id": "inc_079",
@@ -1962,7 +2026,8 @@
       "loggedById": "usr_teacher_01",
       "loggedBy": "Ms. Sarah Ali",
       "date": "Oct 23, 2026",
-      "createdAt": "2026-11-03T10:48:02.73107+00:00"
+      "createdAt": "2026-11-03T10:48:02.73107+00:00",
+      "resolvedAt": null
     },
     {
       "id": "inc_074",
@@ -1982,7 +2047,8 @@
       "loggedById": "usr_teacher_07",
       "loggedBy": "Ms. Yvonne Francis",
       "date": "Oct 22, 2026",
-      "createdAt": "2026-11-03T10:48:02.73107+00:00"
+      "createdAt": "2026-11-03T10:48:02.73107+00:00",
+      "resolvedAt": null
     },
     {
       "id": "inc_070",
@@ -2002,7 +2068,8 @@
       "loggedById": "usr_teacher_05",
       "loggedBy": "Ms. Paula Ramkhelawan",
       "date": "Oct 20, 2026",
-      "createdAt": "2026-11-03T10:48:02.73107+00:00"
+      "createdAt": "2026-11-03T10:48:02.73107+00:00",
+      "resolvedAt": null
     },
     {
       "id": "inc_066",
@@ -2022,7 +2089,8 @@
       "loggedById": "usr_teacher_06",
       "loggedBy": "Mr. Carlos Reyes",
       "date": "Oct 19, 2026",
-      "createdAt": "2026-11-03T10:48:02.73107+00:00"
+      "createdAt": "2026-11-03T10:48:02.73107+00:00",
+      "resolvedAt": null
     },
     {
       "id": "inc_060",
@@ -2042,7 +2110,92 @@
       "loggedById": "usr_teacher_09",
       "loggedBy": "Mr. Leon Beepath",
       "date": "Oct 18, 2026",
-      "createdAt": "2026-11-03T10:48:02.73107+00:00"
+      "createdAt": "2026-11-03T10:48:02.73107+00:00",
+      "resolvedAt": null
+    },
+    {
+      "id": "inc_057",
+      "incidentId": "#INC-2026-057",
+      "studentId": "stu_009",
+      "studentName": "Darian Joseph",
+      "classId": "cls_4B",
+      "form": "Form 4",
+      "schoolId": "sch_001",
+      "school": "Port of Spain North Secondary",
+      "district": "St. George East District",
+      "matrix": "Level 3 Matrix",
+      "level": 1,
+      "action": "Ministry Escalated Review",
+      "description": "Student threatened a teacher. Immediate escalation to Ministry required.",
+      "status": "Escalated",
+      "loggedById": "usr_teacher_01",
+      "loggedBy": "Ms. Sarah Ali",
+      "date": "Oct 15, 2026",
+      "createdAt": "2026-11-03T10:48:02.73107+00:00",
+      "resolvedAt": null
+    },
+    {
+      "id": "inc_053",
+      "incidentId": "#INC-2026-053",
+      "studentId": "stu_005",
+      "studentName": "Aiden Mohammed",
+      "classId": "cls_3A",
+      "form": "Form 3",
+      "schoolId": "sch_001",
+      "school": "Port of Spain North Secondary",
+      "district": "St. George East District",
+      "matrix": "Level 1 Matrix",
+      "level": 1,
+      "action": "Guidance Counseling Referral",
+      "description": "Student showing signs of withdrawal and disengagement in class.",
+      "status": "Resolved",
+      "loggedById": "usr_teacher_05",
+      "loggedBy": "Ms. Paula Ramkhelawan",
+      "date": "Oct 12, 2026",
+      "createdAt": "2026-11-03T10:48:02.73107+00:00",
+      "resolvedAt": null
+    },
+    {
+      "id": "inc_048",
+      "incidentId": "#INC-2026-048",
+      "studentId": "stu_017",
+      "studentName": "Devon Castillo",
+      "classId": "cls_p5A",
+      "form": "Standard 5",
+      "schoolId": "sch_003",
+      "school": "Arima Anglican Primary",
+      "district": "St. George East District",
+      "matrix": "Level 2 Matrix",
+      "level": 1,
+      "action": "Parent Conference Logged",
+      "description": "Persistent truancy and late arrival. Parent meeting scheduled.",
+      "status": "Open",
+      "loggedById": "usr_teacher_08",
+      "loggedBy": "Ms. June Rampersad",
+      "date": "Oct 10, 2026",
+      "createdAt": "2026-11-03T10:48:02.73107+00:00",
+      "resolvedAt": null
+    },
+    {
+      "id": "inc_044",
+      "incidentId": "#INC-2026-044",
+      "studentId": "stu_015",
+      "studentName": "Joel Hernandez",
+      "classId": "cls_sf5A",
+      "form": "Form 5",
+      "schoolId": "sch_002",
+      "school": "San Fernando East Technical",
+      "district": "Victoria Educational District",
+      "matrix": "Level 1 Matrix",
+      "level": 1,
+      "action": "Peer Mediation Protocol",
+      "description": "Argument between two students over assignment submission.",
+      "status": "Resolved",
+      "loggedById": "usr_teacher_07",
+      "loggedBy": "Ms. Yvonne Francis",
+      "date": "Oct 08, 2026",
+      "createdAt": "2026-11-03T10:48:02.73107+00:00",
+      "resolvedAt": null
     }
   ],
   "School": [

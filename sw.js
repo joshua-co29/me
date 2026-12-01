@@ -1,4 +1,8 @@
-const CACHE_NAME = 'sentinel-edu-v4';
+// ─────────────────────────────────────────────────────────────────────────────
+// Sentinel Edu Progressive Web App (PWA) Service Worker
+// Pre-caches static shell assets and uses network-first with cache fallback
+// ─────────────────────────────────────────────────────────────────────────────
+const CACHE_NAME = 'sentinel-edu-v7';
 const CORE_SHELL_ASSETS = [
     './',
     './index.html',
@@ -15,12 +19,33 @@ const CORE_SHELL_ASSETS = [
     './counselor-dashboard.html',
     './principal-dashboard.html',
     './auth.js',
+    './js/live-sync.js',
+    './js/pdf-dossier.js',
+    './js/login.js',
+    './js/dashboard.js',
+    './js/students.js',
+    './js/incidents.js',
+    './js/schools.js',
+    './js/leaderboard.js',
+    './js/participation-points.js',
+    './js/teacher-dashboard.js',
+    './js/dean-dashboard.js',
+    './js/counselor-dashboard.js',
+    './js/principal-dashboard.js',
     './data/seed.js',
     './config/matrixWeights.js',
     './style/style.css',
+    './style/common.css',
+    './style/dashboard.css',
+    './style/teacher.css',
+    './style/dean-counselor.css',
+    './style/directories.css',
+    './style/profile.css',
+    './style/auth.css',
     './manifest.json'
 ];
 
+// Install: pre-cache core shell pages and scripts
 self.addEventListener('install', (event) => {
     event.waitUntil(
         caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_SHELL_ASSETS)).catch(() => null)
@@ -28,6 +53,7 @@ self.addEventListener('install', (event) => {
     self.skipWaiting();
 });
 
+// Activate: evict outdated cache versions immediately
 self.addEventListener('activate', (event) => {
     event.waitUntil(
         caches.keys().then((keys) =>

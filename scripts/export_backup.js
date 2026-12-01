@@ -1,3 +1,7 @@
+/**
+ * SQL disaster-recovery exporter: pulls live Supabase collections and writes
+ * a standalone PostgreSQL restoration script (supabase_backup.sql).
+ */
 const fs = require('fs');
 const path = require('path');
 const { createClient } = require('@supabase/supabase-js');

@@ -172,3 +172,155 @@ test('5. Live SSE Dashboard Stream (GET /api/events receives connected + live mu
     assert.match(buffer, /attendance_logs/);
     controller.abort();
 });
+
+test('6. Legacy Redirect Routes return 302 to target dashboards', async () => {
+    const expected = [
+        ['/overview.html', '/dashboard.html'],
+        ['/dean.html', '/dean-dashboard.html'],
+        ['/analytics.html', '/dashboard.html#incident-records'],
+        ['/ministry.html', '/dashboard.html'],
+        ['/triage.html', '/dashboard.html']
+    ];
+    for (const [fromPath, toPath] of expected) {
+        const res = await fetch(`${BASE_URL}${fromPath}`, { redirect: 'manual' });
+        assert.equal(res.status, 302, `Expected 302 for ${fromPath}`);
+        assert.equal(res.headers.get('location'), toPath);
+    }
+});
+
+test('7. New Student sync persists without classId across school endpoints', async () => {
+    const stuId = 'stu_sync_' + Date.now();
+    try {
+        const postRes = await fetch(`${BASE_URL}/api/students`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                id: stuId,
+                name: 'Elena Maharaj',
+                classId: null,
+                form: 'Form 3',
+                schoolId: 'sch_001'
+            })
+        });
+        assert.equal(postRes.status, 201);
+        const postBody = await postRes.json();
+        assert.equal(postBody.success, true);
+        assert.equal(postBody.student.id, stuId);
+
+        const allRes = await fetch(`${BASE_URL}/api/students`);
+        assert.equal(allRes.status, 200);
+        const allStudents = await allRes.json();
+        assert.ok(allStudents.some(s => s.id === stuId), 'GET /api/students must include newly added student');
+
+        const schRes = await fetch(`${BASE_URL}/api/students/by-school/sch_001`);
+        assert.equal(schRes.status, 200);
+        const schStudents = await schRes.json();
+        assert.ok(schStudents.some(s => s.id === stuId), 'GET /api/students/by-school/sch_001 must include newly added student');
+    } finally {
+        await fetch(`${BASE_URL}/api/students/${stuId}`, { method: 'DELETE' });
+    }
+});
+
+test('8. Recent Incident sync returns newly logged incident newest-first', async () => {
+    let incId = null;
+    try {
+        const postRes = await fetch(`${BASE_URL}/api/incidents`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                studentName: 'Elena Maharaj',
+                form: 'Form 3',
+                schoolId: 'sch_001',
+                level: 2,
+                loggedByRole: 'Dean of Discipline',
+                action: 'Guidance Counseling Referral',
+                description: 'Recent incident sync verification'
+            })
+        });
+        assert.equal(postRes.status, 201);
+        const postBody = await postRes.json();
+        assert.equal(postBody.success, true);
+        incId = postBody.incident.id;
+
+        const allRes = await fetch(`${BASE_URL}/api/incidents`);
+        assert.equal(allRes.status, 200);
+        const allInc = await allRes.json();
+        assert.ok(allInc.length > 0 && allInc[0].id === incId, 'GET /api/incidents must return newest incident at index 0');
+
+        const schRes = await fetch(`${BASE_URL}/api/incidents/by-school/sch_001`);
+        assert.equal(schRes.status, 200);
+        const schInc = await schRes.json();
+        assert.ok(schInc.length > 0 && schInc[0].id === incId, 'GET /api/incidents/by-school/sch_001 must return newest incident at index 0');
+    } finally {
+        if (incId) {
+            await fetch(`${BASE_URL}/api/incidents/${incId}`, { method: 'DELETE' });
+        }
+    }
+});
+
+test('9. Ministry Cluster Alerts detect 3+ distinct student cohort spike in Form 5', async () => {
+    const createdIds = [];
+    try {
+        const names = ['Cohort Student Alpha', 'Cohort Student Beta', 'Cohort Student Gamma'];
+        for (const studentName of names) {
+            const res = await fetch(`${BASE_URL}/api/incidents`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    studentName,
+                    form: 'Form 5',
+                    schoolId: 'sch_002',
+                    level: 2,
+                    loggedByRole: 'Dean of Discipline',
+                    action: 'Parent Conference',
+                    description: 'Cluster threshold integration check'
+                })
+            });
+            assert.equal(res.status, 201);
+            const body = await res.json();
+            assert.equal(body.success, true);
+            createdIds.push(body.incident.id);
+        }
+
+        const clusterRes = await fetch(`${BASE_URL}/api/alerts/clusters?schoolId=sch_002`);
+        assert.equal(clusterRes.status, 200);
+        const clusterBody = await clusterRes.json();
+        assert.equal(clusterBody.success, true);
+        assert.ok(Array.isArray(clusterBody.alerts));
+        const matched = clusterBody.alerts.find(a => a.form === 'Form 5' && a.studentCount >= 3);
+        assert.ok(matched, 'Expected cluster alert for sch_002 Form 5 with >= 3 distinct students');
+        assert.ok(Array.isArray(matched.studentRecords), 'Expected studentRecords array on cluster alert');
+        assert.equal(matched.studentRecords.length, 3, 'Cohort studentRecords should include only the 3 reported students');
+        assert.ok(Array.isArray(matched.incidents) && matched.incidents.length >= 3, 'Expected associated incidents array on cluster alert');
+        const cohortNamesLow = new Set(matched.studentRecords.map(sr => sr.name.toLowerCase()));
+        for (const inc of matched.incidents) {
+            assert.ok(cohortNamesLow.has(String(inc.studentName || '').toLowerCase()), 'Every incident in cohort alert must belong to one of the reported students');
+        }
+    } finally {
+        for (const id of createdIds) {
+            await fetch(`${BASE_URL}/api/incidents/${id}`, { method: 'DELETE' });
+        }
+    }
+});
+
+test('10. Resolution Effectiveness analytics returns sorted scored intervention metrics', async () => {
+    const res = await fetch(`${BASE_URL}/api/analytics/resolution-effectiveness`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.success, true);
+    assert.ok(Array.isArray(body.methods));
+
+    for (let i = 0; i < body.methods.length; i++) {
+        const m = body.methods[i];
+        assert.equal(typeof m.resolutionRate, 'number');
+        assert.equal(typeof m.reoffenseRate30d, 'number');
+        assert.equal(typeof m.avgRiskDrop, 'number');
+        assert.equal(typeof m.effectivenessScore, 'number');
+        if (i > 0) {
+            assert.ok(
+                body.methods[i - 1].effectivenessScore >= m.effectivenessScore,
+                'methods array must be sorted descending by effectivenessScore'
+            );
+        }
+    }
+});

@@ -15,111 +15,7 @@
 
     <!-- External Stylesheet -->
     <link rel="stylesheet" href="style/style.css">
-    <style>
-        .signup-page-wrap {
-            min-height: calc(100vh - 80px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(to bottom, rgba(10, 11, 14, 0.75), rgba(10, 11, 14, 0.9)), url('image/home.png');
-            background-size: cover;
-            background-position: center;
-            padding: 3rem 1.5rem;
-        }
-
-        .signup-box {
-            background: #ffffff;
-            color: #111111;
-            width: 100%;
-            max-width: 480px;
-            padding: 3rem 2.8rem;
-            border-radius: 4px;
-            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
-        }
-
-        .signup-box-header {
-            margin-bottom: 1.8rem;
-        }
-
-        .signup-box-title {
-            font-size: 1.85rem;
-            font-weight: 700;
-            color: #111111;
-            margin-bottom: 0.5rem;
-            letter-spacing: -0.02em;
-        }
-
-        .signup-box-subtitle {
-            font-size: 0.92rem;
-            color: #5e6472;
-            line-height: 1.5;
-        }
-
-        .form-group {
-            margin-bottom: 1.3rem;
-        }
-
-        .form-label {
-            display: block;
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: #222222;
-            margin-bottom: 0.4rem;
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 0.8rem 1rem;
-            font-size: 0.92rem;
-            font-family: inherit;
-            border: 1px solid rgba(0, 0, 0, 0.15);
-            border-radius: 3px;
-            outline: none;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .form-control:focus {
-            border-color: var(--accent-lilac);
-            box-shadow: 0 0 0 3px rgba(159, 150, 238, 0.25);
-        }
-
-        .btn-continue-signup {
-            width: 100%;
-            padding: 0.95rem 1.5rem;
-            background: #111111;
-            color: #ffffff;
-            font-size: 1rem;
-            font-weight: 600;
-            border: none;
-            border-radius: 3px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            font-family: inherit;
-            letter-spacing: -0.01em;
-            margin-top: 0.5rem;
-        }
-
-        .btn-continue-signup:hover {
-            background: #2a2c35;
-        }
-
-        .signup-footer {
-            margin-top: 1.5rem;
-            text-align: center;
-            font-size: 0.88rem;
-            color: #6c717e;
-        }
-
-        .signup-footer a {
-            color: #4f46e5;
-            font-weight: 600;
-            text-decoration: none;
-        }
-
-        .signup-footer a:hover {
-            text-decoration: underline;
-        }
-    </style>
+    <link rel="stylesheet" href="style/auth.css">
 </head>
 
 <body>
@@ -201,42 +97,10 @@
     </main>
 
     <!-- Shared Header & Auth Script -->
+    <script src="js/live-sync.js"></script>
     <script src="auth.js"></script>
-    <script>
-        async function handleSignup(e) {
-            e.preventDefault();
-            const fullName = document.getElementById('fullName').value.trim();
-            const email = document.getElementById('email').value.trim();
-            const role = document.getElementById('role').value;
-            const password = document.getElementById('password').value;
-            const submitBtn = document.querySelector('.btn-continue-signup');
-            const alertBox = document.getElementById('signupAlert');
-
-            if (!fullName || !email || !password || !role) return;
-
-            alertBox.style.display = 'none';
-            const originalBtnText = submitBtn.innerHTML;
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = 'Creating Account in Database...';
-
-            try {
-                const result = await performSignup(fullName, email, password, role);
-                redirectByRole(result.user);
-            } catch (err) {
-                if (err.message && !err.message.includes('fetch')) {
-                    alertBox.textContent = err.message;
-                    alertBox.style.display = 'block';
-                    submitBtn.disabled = false;
-                    submitBtn.innerHTML = originalBtnText;
-                } else {
-                    console.log('Server offline, saving locally:', fullName);
-                    const mockUser = { name: `${fullName} (${role})`, email, role };
-                    localStorage.setItem('sentinel_user', JSON.stringify(mockUser));
-                    redirectByRole(mockUser);
-                }
-            }
-        }
-    </script>
+    <script src="js/pdf-dossier.js"></script>
+    <script src="js/signup.js"></script>
 </body>
 
 </html>

@@ -1,3 +1,7 @@
+/**
+ * One-way seed/backup uploader: reads local data/database.json and upserts
+ * schools, classes, users, students, and incidents into Supabase.
+ */
 const { createClient } = require('@supabase/supabase-js');
 const fs = require('fs');
 

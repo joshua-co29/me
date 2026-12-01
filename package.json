@@ -4,7 +4,8 @@
   "description": "Sentinel Edu - Behavioral & Incident Tracking Platform",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test tests/unit.test.js tests/api.test.js tests/security.test.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.118.0",

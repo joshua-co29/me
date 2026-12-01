@@ -1,0 +1,67 @@
+/* ============================================================================
+   SENTINEL EDU — AUTH PAGES (login.html, signup.html, reset-password.html)
+   ============================================================================ */
+
+.login-page-wrap,
+.signup-page-wrap,
+.reset-page-wrap {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to bottom, rgba(10, 11, 14, 0.75), rgba(10, 11, 14, 0.9)), url('../image/home.png');
+    background-size: cover;
+    background-position: center;
+    padding: 3rem 1.5rem;
+}
+
+.login-box,
+.signup-box,
+.reset-box {
+    background: #ffffff;
+    color: #111111;
+    width: 100%;
+    max-width: 460px;
+    padding: 3.5rem 3rem;
+    border-radius: 4px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+}
+.signup-box { max-width: 480px; padding: 3rem 2.8rem; }
+
+.login-box-header { margin-bottom: 2rem; }
+.signup-box-header { margin-bottom: 1.8rem; }
+.login-box-title,
+.signup-box-title,
+.reset-box-title { font-size: 1.85rem; font-weight: 700; color: #111111; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+.login-box-subtitle,
+.reset-box-subtitle { font-size: 0.95rem; color: #5e6472; line-height: 1.5; }
+.reset-box-subtitle { margin-bottom: 2rem; }
+.signup-box-subtitle { font-size: 0.92rem; color: #5e6472; line-height: 1.5; }
+
+.form-group { margin-bottom: 1.5rem; }
+.signup-box .form-group { margin-bottom: 1.3rem; }
+.form-label { display: block; font-size: 0.9rem; font-weight: 600; color: #222222; margin-bottom: 0.4rem; }
+.signup-box .form-label { font-size: 0.88rem; }
+.form-control { width: 100%; padding: 0.85rem 1rem; font-size: 0.95rem; font-family: inherit; border: 1px solid rgba(0, 0, 0, 0.15); border-radius: 3px; outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.signup-box .form-control { padding: 0.8rem 1rem; font-size: 0.92rem; }
+.form-control:focus { border-color: var(--accent-lilac); box-shadow: 0 0 0 3px rgba(159, 150, 238, 0.25); }
+
+.login-remember { display: flex; align-items: center; justify-content: space-between; font-size: 0.88rem; margin-bottom: 1.8rem; }
+.login-remember label { display: flex; align-items: center; gap: 0.4rem; cursor: pointer; color: #444444; }
+
+.btn-continue-login,
+.btn-continue-signup,
+.btn-reset-submit { width: 100%; padding: 0.95rem 1.5rem; background: #111111; color: #ffffff; font-size: 1rem; font-weight: 600; border: none; border-radius: 3px; cursor: pointer; transition: all 0.25s ease; font-family: inherit; letter-spacing: -0.01em; }
+.btn-continue-signup { margin-top: 0.5rem; }
+.btn-continue-login:hover,
+.btn-continue-signup:hover,
+.btn-reset-submit:hover { background: #2a2c35; }
+
+/* Signup & Reset Footers / Alerts */
+.signup-footer { margin-top: 1.5rem; text-align: center; font-size: 0.88rem; color: #6c717e; }
+.signup-footer a { color: #4f46e5; font-weight: 600; text-decoration: none; }
+.signup-footer a:hover { text-decoration: underline; }
+.reset-footer { margin-top: 1.8rem; text-align: center; font-size: 0.88rem; color: #6c717e; }
+.reset-footer a { color: #6366f1; font-weight: 600; text-decoration: none; }
+.reset-alert { display: none; margin-top: 1.2rem; padding: 0.9rem 1.1rem; border-radius: 3px; font-size: 0.88rem; line-height: 1.45; }
+.alert-success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
