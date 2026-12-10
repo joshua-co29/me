@@ -62,7 +62,7 @@ test('2. Incident Logging Black-Box & RBAC (POST /api/incidents + DELETE cleanup
     });
     assert.equal(rbacRes.status, 403);
 
-    // 2c. Valid incident logging -> 201 Created, then cleanup via DELETE
+    // 2c. Valid incident logging -> 201 Created, PATCH status update -> 200, then cleanup via DELETE
     const okRes = await fetch(`${BASE_URL}/api/incidents`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -78,6 +78,21 @@ test('2. Incident Logging Black-Box & RBAC (POST /api/incidents + DELETE cleanup
     const created = await okRes.json();
     const createdId = created.id || (created.incident && created.incident.id);
     assert.ok(createdId, 'Expected created incident ID');
+
+    const patchRes = await fetch(`${BASE_URL}/api/incidents/${createdId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: 'Resolved' })
+    });
+    assert.equal(patchRes.status, 200);
+    const patchBody = await patchRes.json();
+    assert.equal(patchBody.incident && patchBody.incident.status, 'Resolved');
+
+    const getRes = await fetch(`${BASE_URL}/api/incidents`);
+    assert.equal(getRes.status, 200);
+    const allIncs = await getRes.json();
+    const fetchedInc = allIncs.find(i => i.id === createdId);
+    assert.ok(fetchedInc && fetchedInc.status === 'Resolved', 'GET /api/incidents must reflect PATCHed Resolved status');
 
     const delRes = await fetch(`${BASE_URL}/api/incidents/${createdId}`, { method: 'DELETE' });
     assert.equal(delRes.status, 200);

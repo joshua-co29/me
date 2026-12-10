@@ -164,6 +164,9 @@ async function loadTeacherData() {
             if (!myIncidents.some(i => i.id === r.id || i.incidentId === r.incidentId)) myIncidents.unshift(r);
         });
     }
+    if (typeof window.sentinelApplyIncidentStatuses === 'function') {
+        myIncidents = window.sentinelApplyIncidentStatuses(myIncidents);
+    }
     if (typeof window.sentinelSortIncidentsNewest === 'function') {
         myIncidents = window.sentinelSortIncidentsNewest(myIncidents);
     }

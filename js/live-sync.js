@@ -103,13 +103,76 @@ if (typeof window !== 'undefined') {
         return _readRecentBuffer('sentinel_recent_students').filter(s => !window.sentinelIsTestStudent(s));
     };
 
+    /** Applies saved local status overrides (sentinel_inc_statuses) onto incident copies. */
+    window.sentinelApplyIncidentStatuses = function (list) {
+        const items = Array.isArray(list) ? list : [];
+        let saved = {};
+        try {
+            if (typeof localStorage !== 'undefined') {
+                saved = JSON.parse(localStorage.getItem('sentinel_inc_statuses') || '{}') || {};
+            }
+        } catch (_) {}
+        return items.map(inc => {
+            if (!inc) return inc;
+            const ov = (inc.id && saved[inc.id]) || (inc.incidentId && saved[inc.incidentId]);
+            if (ov && ov.status) {
+                const incTs = Date.parse(inc.updatedAt || inc.updated_at || '') || 0;
+                const ovTs = Date.parse(ov.updatedAt || '') || 0;
+                if (ovTs && incTs > ovTs) return inc;
+                return { ...inc, status: ov.status };
+            }
+            return inc;
+        });
+    };
+
+    /** Updates an incident in localStorage sentinel_recent_incidents and status map. */
+    window.sentinelUpdateCachedIncident = function (idOrCode, updates) {
+        try {
+            if (typeof localStorage === 'undefined' || !idOrCode || !updates) return;
+            const keyStr = String(idOrCode);
+            const list = _readRecentBuffer('sentinel_recent_incidents');
+            let touched = false;
+            const nextList = list.map(item => {
+                if (item && (String(item.id || '') === keyStr || String(item.incidentId || '') === keyStr)) {
+                    touched = true;
+                    return { ...item, ...updates };
+                }
+                return item;
+            });
+            if (touched) localStorage.setItem('sentinel_recent_incidents', JSON.stringify(nextList));
+            if (updates.status !== undefined) {
+                const saved = JSON.parse(localStorage.getItem('sentinel_inc_statuses') || '{}') || {};
+                saved[keyStr] = { status: updates.status, updatedAt: new Date().toISOString() };
+                localStorage.setItem('sentinel_inc_statuses', JSON.stringify(saved));
+            }
+        } catch (_) {}
+    };
+
+    /** Removes a deleted incident from sentinel_recent_incidents and status overrides. */
+    window.sentinelRemoveCachedIncident = function (idOrCode) {
+        try {
+            if (typeof localStorage === 'undefined' || !idOrCode) return;
+            const keyStr = String(idOrCode);
+            const list = _readRecentBuffer('sentinel_recent_incidents').filter(item =>
+                !item || (String(item.id || '') !== keyStr && String(item.incidentId || '') !== keyStr)
+            );
+            localStorage.setItem('sentinel_recent_incidents', JSON.stringify(list));
+            const saved = JSON.parse(localStorage.getItem('sentinel_inc_statuses') || '{}') || {};
+            if (keyStr in saved) {
+                delete saved[keyStr];
+                localStorage.setItem('sentinel_inc_statuses', JSON.stringify(saved));
+            }
+        } catch (_) {}
+    };
+
     /** Caches a newly logged incident in localStorage so Incident Reports & dashboards show it immediately. */
     window.sentinelCacheRecentIncident = function (inc) {
         _writeRecentBuffer('sentinel_recent_incidents', inc, ['id', 'incidentId']);
     };
 
     window.sentinelGetRecentIncidents = function () {
-        return _readRecentBuffer('sentinel_recent_incidents').filter(i => !window.sentinelIsTestIncident(i));
+        const filtered = _readRecentBuffer('sentinel_recent_incidents').filter(i => !window.sentinelIsTestIncident(i));
+        return window.sentinelApplyIncidentStatuses(filtered);
     };
 
     /** Fetches live students from API / Supabase, merged with recent local creations and seed records. */
@@ -154,8 +217,8 @@ if (typeof window !== 'undefined') {
         const seed = (window.SENTINEL_SEED_DATA && Array.isArray(window.SENTINEL_SEED_DATA.students)) ? window.SENTINEL_SEED_DATA.students : [];
         const merged = [];
         const seenKeys = new Set();
-        // Order: recent local creations first, then live API/Supabase, then seed fallback
-        [...recent, ...fetched, ...seed].forEach(s => {
+        // Order: live API/Supabase first, then recent local creations, then seed fallback
+        [...fetched, ...recent, ...seed].forEach(s => {
             if (!s || window.sentinelIsTestStudent(s)) return;
             const kId = s.id ? `id:${String(s.id).toLowerCase()}` : '';
             const kNum = s.studentNumber ? `num:${String(s.studentNumber).toLowerCase()}` : '';
@@ -501,7 +564,7 @@ if (typeof window !== 'undefined') {
         }
         if (typeof window !== 'undefined' && 'caches' in window) {
             caches.keys().then(keys => keys.forEach(k => {
-                if (k !== 'sentinel-edu-v7') caches.delete(k);
+                if (k !== 'sentinel-edu-v8') caches.delete(k);
             })).catch(() => {});
         }
         if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?:/.test(window.location.protocol)) {

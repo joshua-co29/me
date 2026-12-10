@@ -359,17 +359,26 @@ async function saveIncidentStatus() {
     const cell = document.getElementById(`statusCell_${editingIncidentId}`);
     if (cell) cell.innerHTML = statusPill(selectedStatus);
 
-    // Persist to localStorage
+    // Persist to localStorage & cross-page recent cache
     try {
         const saved = JSON.parse(localStorage.getItem('sentinel_inc_statuses') || '{}');
         saved[editingIncidentId] = { status: selectedStatus, updatedBy: currentUser.id, updatedAt: new Date().toISOString() };
+        if (inc.incidentId) {
+            saved[inc.incidentId] = { status: selectedStatus, updatedBy: currentUser.id, updatedAt: new Date().toISOString() };
+        }
         localStorage.setItem('sentinel_inc_statuses', JSON.stringify(saved));
     } catch (_) {}
+    if (typeof window.sentinelUpdateCachedIncident === 'function') {
+        window.sentinelUpdateCachedIncident(editingIncidentId, { status: selectedStatus });
+        if (inc.incidentId) window.sentinelUpdateCachedIncident(inc.incidentId, { status: selectedStatus });
+    }
 
     // Try API & Supabase
     try {
-        const apiBase = (typeof API_BASE !== 'undefined') ? API_BASE : 'http://localhost:5000';
-        await fetch(`${apiBase}/api/incidents/${editingIncidentId}`, {
+        const patchUrl = (typeof window.sentinelGetApiUrl === 'function')
+            ? window.sentinelGetApiUrl(`/api/incidents/${editingIncidentId}`)
+            : `http://localhost:5000/api/incidents/${editingIncidentId}`;
+        await fetch(patchUrl, {
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ status: selectedStatus })
@@ -386,6 +395,10 @@ async function saveIncidentStatus() {
             body: JSON.stringify({ status: selectedStatus })
         }).catch(() => null);
     } catch (_) {}
+
+    if (typeof window.sentinelBroadcastUpdate === 'function') {
+        window.sentinelBroadcastUpdate('incidents', { id: editingIncidentId, status: selectedStatus });
+    }
 
     // Refresh metrics counts
     renderMetrics();
@@ -824,8 +837,11 @@ function restoreLocalStatuses() {
     try {
         const saved = JSON.parse(localStorage.getItem('sentinel_inc_statuses') || '{}');
         Object.entries(saved).forEach(([id, data]) => {
-            const inc = allIncidents.find(i => String(i.id) === String(id));
-            if (inc && data.status) inc.status = data.status;
+            allIncidents.forEach(inc => {
+                if ((String(inc.id) === String(id) || (inc.incidentId && String(inc.incidentId) === String(id))) && data && data.status) {
+                    inc.status = data.status;
+                }
+            });
         });
     } catch (_) {}
 }

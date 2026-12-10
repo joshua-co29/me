@@ -500,30 +500,33 @@ async function loadIncidents() {
         });
     }
 
-    // Apply any persisted statuses from localStorage
-    try {
-        const saved = JSON.parse(localStorage.getItem('sentinel_inc_statuses') || '{}');
-        loaded.forEach(inc => {
-            if (saved[inc.id] && saved[inc.id].status) {
-                inc.status = saved[inc.id].status;
-            }
-        });
-    } catch (_) {}
-
-    // Merge any newly logged incidents from cross-page buffer and sort newest-first
+    // Merge any newly logged incidents from cross-page buffer (live DB first) and sort newest-first
     const recentLocal = (typeof window.sentinelGetRecentIncidents === 'function') ? window.sentinelGetRecentIncidents() : [];
     const deduped = [];
     const seenIncIds = new Set();
-    [...recentLocal, ...loaded].forEach(inc => {
+    [...loaded, ...recentLocal].forEach(inc => {
         if (!inc || isExcludedTestIncident(inc)) return;
         const k = inc.id || inc.incidentId;
         if (k && seenIncIds.has(k)) return;
         if (k) seenIncIds.add(k);
         deduped.push(inc);
     });
+    if (typeof window.sentinelApplyIncidentStatuses === 'function') {
+        loaded = window.sentinelApplyIncidentStatuses(deduped);
+    } else {
+        loaded = deduped;
+        try {
+            const saved = JSON.parse(localStorage.getItem('sentinel_inc_statuses') || '{}');
+            loaded.forEach(inc => {
+                if (saved[inc.id] && saved[inc.id].status) {
+                    inc.status = saved[inc.id].status;
+                }
+            });
+        } catch (_) {}
+    }
     loaded = (typeof window.sentinelSortIncidentsNewest === 'function')
-        ? window.sentinelSortIncidentsNewest(deduped)
-        : deduped;
+        ? window.sentinelSortIncidentsNewest(loaded)
+        : loaded;
 
     const changed = typeof sentinelHasChanged !== 'function' || sentinelHasChanged('incidents_page',
         loaded.map(x => `${x.id}|${x.status}|${x.matrix}|${x.weight}|${x.action}|${x.studentId}`)
@@ -698,12 +701,19 @@ async function saveIncidentUpdate(e) {
         const inc = allIncidents.find(i => i.id === id || i.incidentId === id);
         if (inc) inc.status = status;
 
-        // Sync with local storage
+        // Sync with local storage & cross-page recent cache
         try {
             const saved = JSON.parse(localStorage.getItem('sentinel_inc_statuses') || '{}');
             saved[id] = { status, updatedAt: new Date().toISOString() };
+            if (inc && inc.incidentId) {
+                saved[inc.incidentId] = { status, updatedAt: new Date().toISOString() };
+            }
             localStorage.setItem('sentinel_inc_statuses', JSON.stringify(saved));
         } catch (_) {}
+        if (typeof window.sentinelUpdateCachedIncident === 'function') {
+            window.sentinelUpdateCachedIncident(id, { status });
+            if (inc && inc.incidentId) window.sentinelUpdateCachedIncident(inc.incidentId, { status });
+        }
 
         // Try local API endpoint
         const endpoints = [`/api/incidents/${id}`, getApiUrl(`/api/incidents/${id}`)];
@@ -731,6 +741,10 @@ async function saveIncidentUpdate(e) {
                 body: JSON.stringify({ status })
             });
         } catch (_) {}
+
+        if (typeof window.sentinelBroadcastUpdate === 'function') {
+            window.sentinelBroadcastUpdate('incidents', { id, status });
+        }
 
         closeEditModal();
         renderIncidentsTable(allIncidents);
@@ -841,10 +855,19 @@ async function saveIncidentUpdate(e) {
         console.warn('[Supabase Direct Patch]:', err.message);
     }
 
-    // Update in memory & UI
+    // Update in memory, cross-page cache, & UI
     const idx = allIncidents.findIndex(i => i.id === id || i.incidentId === id);
     if (idx !== -1) {
         allIncidents[idx] = { ...allIncidents[idx], ...payload };
+    }
+    if (typeof window.sentinelUpdateCachedIncident === 'function') {
+        window.sentinelUpdateCachedIncident(id, payload);
+        if (idx !== -1 && allIncidents[idx].incidentId) {
+            window.sentinelUpdateCachedIncident(allIncidents[idx].incidentId, payload);
+        }
+    }
+    if (typeof window.sentinelBroadcastUpdate === 'function') {
+        window.sentinelBroadcastUpdate('incidents', { id, status: payload.status });
     }
     renderIncidentsTable(allIncidents);
     closeEditModal();
@@ -895,7 +918,14 @@ async function confirmDeleteOk() {
         });
     } catch (_) {}
 
-    // 3. Remove from memory & re-render immediately
+    // 3. Remove from cache & memory and re-render immediately
+    if (typeof window.sentinelRemoveCachedIncident === 'function') {
+        window.sentinelRemoveCachedIncident(id);
+        if (code) window.sentinelRemoveCachedIncident(code);
+    }
+    if (typeof window.sentinelBroadcastUpdate === 'function') {
+        window.sentinelBroadcastUpdate('incidents', { id, deleted: true });
+    }
     allIncidents = allIncidents.filter(i => i.id !== id && i.incidentId !== id && i.incidentId !== code);
     renderIncidentsTable(allIncidents);
     showToast('✓ Incident deleted');

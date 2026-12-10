@@ -51,13 +51,16 @@ const recentCross = (typeof window.sentinelGetRecentIncidents === 'function')
 ? window.sentinelGetRecentIncidents().filter(i => !currentUser.schoolId || !i.schoolId || i.schoolId === currentUser.schoolId)
 : [];
 const seen = new Set();
-const merged = [...recentCross, ...localIncs, ...(fetched || [])].filter(inc => {
+const merged = [...(fetched || []), ...recentCross, ...localIncs].filter(inc => {
 const k = inc.id || inc.incidentId;
 if (!k || seen.has(k)) return false;
 seen.add(k);
 return true;
 });
-allIncidents = (typeof window.sentinelSortIncidentsNewest === 'function') ? window.sentinelSortIncidentsNewest(merged) : merged;
+const withStatuses = (typeof window.sentinelApplyIncidentStatuses === 'function')
+? window.sentinelApplyIncidentStatuses(merged)
+: merged;
+allIncidents = (typeof window.sentinelSortIncidentsNewest === 'function') ? window.sentinelSortIncidentsNewest(withStatuses) : withStatuses;
 
 const changed = typeof sentinelHasChanged !== 'function' || sentinelHasChanged('counselor_incs',
 allIncidents.map(x => `${x.id}|${x.status}|${x.matrix}|${x.weight}`)

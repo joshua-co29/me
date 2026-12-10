@@ -201,11 +201,11 @@ function registerIncidentRoutes(app, ctx) {
         }
     });
 
-    // UPDATE an existing incident (PUT /api/incidents/:id)
-    app.put('/api/incidents/:id', async (req, res) => {
+    // UPDATE an existing incident (PUT & PATCH /api/incidents/:id)
+    async function updateIncidentHandler(req, res) {
         try {
             const { id } = req.params;
-            const updates = req.body;
+            const updates = req.body || {};
 
             const idx = db.incidents.findIndex(i => i.id === id || i.incidentId === id);
             if (idx === -1) {
@@ -261,7 +261,10 @@ function registerIncidentRoutes(app, ctx) {
             console.error('Update incident error:', err);
             res.status(500).json({ error: 'Failed to update incident: ' + err.message });
         }
-    });
+    }
+
+    app.put('/api/incidents/:id', updateIncidentHandler);
+    app.patch('/api/incidents/:id', updateIncidentHandler);
 
     // DELETE an incident (DELETE /api/incidents/:id)
     app.delete('/api/incidents/:id', async (req, res) => {

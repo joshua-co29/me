@@ -154,6 +154,9 @@ async function loadSchoolDashboardData() {
             if (!allIncidents.some(i => i.id === r.id || i.incidentId === r.incidentId)) allIncidents.unshift(r);
         });
     }
+    if (typeof window.sentinelApplyIncidentStatuses === 'function') {
+        allIncidents = window.sentinelApplyIncidentStatuses(allIncidents);
+    }
     if (typeof window.sentinelSortIncidentsNewest === 'function') {
         allIncidents = window.sentinelSortIncidentsNewest(allIncidents);
     }

@@ -127,14 +127,17 @@ async function fetchIncidentsLive() {
     const recent = (typeof window.sentinelGetRecentIncidents === 'function') ? window.sentinelGetRecentIncidents() : [];
     const deduped = [];
     const seen = new Set();
-    [...recent, ...list].forEach(inc => {
+    [...list, ...recent].forEach(inc => {
         if (!inc || (typeof window.sentinelIsTestIncident === 'function' && window.sentinelIsTestIncident(inc))) return;
         const k = inc.id || inc.incidentId;
         if (k && seen.has(k)) return;
         if (k) seen.add(k);
         deduped.push(inc);
     });
-    return (typeof window.sentinelSortIncidentsNewest === 'function') ? window.sentinelSortIncidentsNewest(deduped) : deduped;
+    const withStatuses = (typeof window.sentinelApplyIncidentStatuses === 'function')
+        ? window.sentinelApplyIncidentStatuses(deduped)
+        : deduped;
+    return (typeof window.sentinelSortIncidentsNewest === 'function') ? window.sentinelSortIncidentsNewest(withStatuses) : withStatuses;
 }
 
 async function fetchStudentsLive() {
@@ -754,6 +757,17 @@ async function saveIncidentUpdate(e) {
         }
     }
 
+    const updatedInc = allIncidents.find(i => i.id === id || i.incidentId === id);
+    if (typeof window.sentinelUpdateCachedIncident === 'function') {
+        window.sentinelUpdateCachedIncident(id, payload);
+        if (updatedInc && updatedInc.incidentId) {
+            window.sentinelUpdateCachedIncident(updatedInc.incidentId, payload);
+        }
+    }
+    if (typeof window.sentinelBroadcastUpdate === 'function') {
+        window.sentinelBroadcastUpdate('incidents', { id, status: payload.status });
+    }
+
     if (typeof applyFilters === 'function') {
         applyFilters();
     } else {
@@ -808,7 +822,14 @@ async function confirmDeleteOk() {
         });
     } catch (_) {}
 
-    // 3. Remove from memory & re-render immediately
+    // 3. Remove from cache & memory and re-render immediately
+    if (typeof window.sentinelRemoveCachedIncident === 'function') {
+        window.sentinelRemoveCachedIncident(id);
+        if (code) window.sentinelRemoveCachedIncident(code);
+    }
+    if (typeof window.sentinelBroadcastUpdate === 'function') {
+        window.sentinelBroadcastUpdate('incidents', { id, deleted: true });
+    }
     allIncidents = allIncidents.filter(i => i.id !== id && i.incidentId !== id && i.incidentId !== code);
     if (typeof applyFilters === 'function') {
         applyFilters();

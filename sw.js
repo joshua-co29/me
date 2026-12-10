@@ -2,7 +2,7 @@
 // Sentinel Edu Progressive Web App (PWA) Service Worker
 // Pre-caches static shell assets and uses network-first with cache fallback
 // ─────────────────────────────────────────────────────────────────────────────
-const CACHE_NAME = 'sentinel-edu-v7';
+const CACHE_NAME = 'sentinel-edu-v8';
 const CORE_SHELL_ASSETS = [
     './',
     './index.html',

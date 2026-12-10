@@ -125,7 +125,10 @@ async function fetchStudentsLive() {
 
 async function fetchIncidentsLive() {
     let list = [];
-    const endpoints = ['http://localhost:5000/api/incidents', '/api/incidents'];
+    const endpoints = [
+        (typeof window.sentinelGetApiUrl === 'function' ? window.sentinelGetApiUrl('/api/incidents') : '/api/incidents'),
+        'http://localhost:5000/api/incidents'
+    ];
     for (const ep of endpoints) {
         try {
             const res = await fetch(ep, { cache: 'no-store' });
@@ -158,14 +161,18 @@ async function fetchIncidentsLive() {
     const recent = (typeof window.sentinelGetRecentIncidents === 'function') ? window.sentinelGetRecentIncidents() : [];
     const merged = [];
     const seen = new Set();
-    [...recent, ...list].forEach(i => {
+    // Live database records first so resolved/edited statuses are never shadowed by stale creation snapshots
+    [...list, ...recent].forEach(i => {
         if (!i || isExcludedTestIncident(i)) return;
         const k = i.id || i.incidentId;
         if (k && seen.has(k)) return;
         if (k) seen.add(k);
         merged.push(i);
     });
-    return (typeof window.sentinelSortIncidentsNewest === 'function') ? window.sentinelSortIncidentsNewest(merged) : merged;
+    const withStatuses = (typeof window.sentinelApplyIncidentStatuses === 'function')
+        ? window.sentinelApplyIncidentStatuses(merged)
+        : merged;
+    return (typeof window.sentinelSortIncidentsNewest === 'function') ? window.sentinelSortIncidentsNewest(withStatuses) : withStatuses;
 }
 
 async function fetchAttendanceLive() {
